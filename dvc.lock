@@ -3,16 +3,19 @@ stages:
   prepare:
     cmd: python -m src.prepare
     deps:
+    - path: data/sample_tickets.csv
+      hash: md5
+      md5: a52ec3e31c64584730765b31baf491ca
+      size: 83207
     - path: src/prepare.py
       hash: md5
       md5: 91f673f75367ead387991252da981a5b
       size: 1552
     params:
       params.yaml:
-        data:
-          source: ag_news
-          test_size: 0.2
-          seed: 42
+        data.seed: 42
+        data.source: ag_news
+        data.test_size: 0.2
     outs:
     - path: data/prepared
       hash: md5
